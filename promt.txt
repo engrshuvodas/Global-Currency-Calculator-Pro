@@ -1,0 +1,163 @@
+Project Name: Global Currency Calculator Pro
+
+I want to build a fully functional, responsive web application using only HTML, CSS, and JavaScript (no React, no backend).
+
+PROJECT GOAL:
+Create a modern currency converter web app that:
+- Converts money between multiple countries
+- Supports real-time exchange rates via API
+- Allows manual exchange rate input
+- Supports reverse conversion
+- Works on mobile and desktop
+- Has a clean fintech-style UI
+- Is production-ready
+
+CORE FEATURES:
+
+1) Multi-Currency Converter
+- Amount input field
+- FROM currency dropdown
+- TO currency dropdown
+- Swap button (reverse currencies instantly)
+- Convert button
+- Display converted result clearly
+
+2) Supported Currencies (minimum list):
+USD – US Dollar
+INR – Indian Rupee
+BDT – Bangladeshi Taka
+EUR – Euro
+GBP – British Pound
+AED – UAE Dirham
+SAR – Saudi Riyal
+CAD – Canadian Dollar
+AUD – Australian Dollar
+SGD – Singapore Dollar
+PKR – Pakistani Rupee
+MYR – Malaysian Ringgit
+
+Make currency list expandable.
+
+3) Real-Time Exchange Rate API Integration
+Use a free API such as:
+https://api.frankfurter.app
+
+Example API:
+https://api.frankfurter.app/latest?from=USD&to=INR
+
+Requirements:
+- Fetch live rate automatically
+- Show loading indicator
+- Show "Last Updated Time"
+- Handle API error properly
+- Auto refresh rate every 5 minutes
+
+4) Manual Rate Mode
+Add toggle switch:
+[ Use Live Rate ]
+[ Use Custom Rate ]
+
+If custom rate is selected:
+- User can input exchange rate manually
+- Use formula:
+  convertedAmount = amount * manualRate
+
+If live rate:
+  convertedAmount = amount * (toRate / fromRate)
+
+5) Reverse Calculation
+Add swap button:
+FROM ↔ TO
+
+Instantly update dropdown values and recalculate.
+
+6) Extra Calculation Section
+Add quick calculator examples:
+- 438 USD = ? BDT
+- 100 BDT = ? INR
+- 98 INR = 1 USD
+
+Support both direct and indirect conversion logic.
+
+7) UI / UX Design Requirements
+Design must:
+- Look modern fintech style
+- Use gradient background
+- Glassmorphism card effect
+- Smooth transitions
+- Rounded corners
+- Clean typography
+- Professional layout
+
+Sections:
+Header:
+- App Name
+- Tagline: "Convert Currency Globally with Live Exchange Rates"
+
+Main Card:
+- Amount input
+- From dropdown
+- Swap button
+- To dropdown
+- Convert button
+- Result display
+- Rate info
+- Last updated time
+
+Footer:
+- Copyright
+- API credit
+- Year
+
+8) Responsive Design
+- Mobile-first layout
+- Works on all screen sizes
+- Use Flexbox or CSS Grid
+- Proper spacing and alignment
+
+9) Validation Rules
+- Prevent negative numbers
+- Prevent empty input
+- Show user-friendly error messages
+
+10) Extra Features (Optional but Recommended)
+- Dark/Light mode toggle
+- Currency search in dropdown
+- Save last 5 conversion history (LocalStorage)
+- Smooth animation when result updates
+- Offline fallback using last saved rate
+
+11) File Structure
+
+index.html
+style.css
+script.js
+
+12) Code Quality Requirements
+- Clean code
+- Proper comments
+- Modular functions
+- No unnecessary libraries
+- Production-ready structure
+
+13) Conversion Formula
+
+Live mode:
+convertedAmount = amount * (toRate / fromRate)
+
+Manual mode:
+convertedAmount = amount * manualRate
+
+14) Final Output Requirement
+Generate:
+- Complete index.html
+- Complete style.css
+- Complete script.js
+- Fully working project
+- Proper comments
+- Error handling
+- API integration working
+
+Make sure everything works when opened directly in browser.
+No frameworks allowed.
+Only pure HTML, CSS, and JavaScript.
