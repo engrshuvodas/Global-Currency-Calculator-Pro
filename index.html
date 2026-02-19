@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Currency Calculator Pro</title>
+    <meta name="description" content="Convert Currency Globally with Live Exchange Rates">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-earth-americas"></i>
+                <h1>Global Currency Calculator Pro</h1>
+            </div>
+            <p class="tagline">Convert Currency Globally with Live Exchange Rates</p>
+        </header>
+
+        <main>
+            <!-- Main Converter Card -->
+            <div class="converter-card glass-effect">
+                <div class="mode-toggle">
+                    <span id="mode-label">Live Rate</span>
+                    <label class="switch">
+                        <input type="checkbox" id="rate-mode-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                    <span id="custom-mode-label" class="inactive-mode">Custom Rate</span>
+                </div>
+
+                <form id="converter-form">
+                    <div class="input-group amount-group">
+                        <label for="amount">Amount</label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">$</span>
+                            <input type="number" id="amount" placeholder="Enter amount" value="1" min="0" step="any">
+                        </div>
+                    </div>
+
+                    <div class="currency-selection">
+                        <div class="select-group">
+                            <label for="from-currency">From</label>
+                            <div class="select-wrapper">
+                                <img src="https://flagcdn.com/w40/us.png" alt="US Flag" id="from-flag">
+                                <select id="from-currency"></select>
+                            </div>
+                        </div>
+
+                        <div class="swap-icon" id="swap-btn" title="Swap Currencies">
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                        </div>
+
+                        <div class="select-group">
+                            <label for="to-currency">To</label>
+                            <div class="select-wrapper">
+                                <img src="https://flagcdn.com/w40/in.png" alt="IN Flag" id="to-flag">
+                                <select id="to-currency"></select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="manual-rate-group hidden" id="manual-rate-container">
+                        <label for="manual-rate">Custom Exchange Rate (1 <span id="manual-from">USD</span> = ? <span id="manual-to">INR</span>)</label>
+                        <input type="number" id="manual-rate" placeholder="Enter custom rate" step="any">
+                    </div>
+
+                    <div class="rate-info" id="rate-info">
+                        <p><i class="fa-solid fa-circle-info"></i> 1 <span id="base-rate-currency">USD</span> = <span id="exchange-rate-display">...</span> <span id="target-rate-currency">INR</span></p>
+                        <span class="last-updated" id="last-updated">Last updated: Fetching...</span>
+                    </div>
+
+                    <button type="submit" id="convert-btn">Convert Currency</button>
+                    
+                    <div class="result-container hidden" id="result-container">
+                        <p class="result-text"><span id="result-amount">0.00</span> <span id="result-currency">INR</span></p>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Quick Calculation Section -->
+            <div class="quick-links glass-effect">
+                <h3>Quick Conversions</h3>
+                <div class="quick-grid" id="quick-conversions">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; <span id="year">2025</span> Global Currency Calculator Pro. All rights reserved.</p>
+            <p class="api-credit">Exchange rates provided by <a href="https://frankfurter.app" target="_blank">Frankfurter API</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
